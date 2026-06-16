@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LIFE OS SUPREME // COMMAND CENTER</title>
+  
+  <!-- FontAwesome for Premium Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Background Canvas -->
+  <canvas id="bg-canvas"></canvas>
+  
+  <!-- Interactive custom cursor -->
+  <div id="custom-cursor"></div>
+  
+  <!-- Static sci-fi HUD scanning overlays -->
+  <div id="hud-overlay"></div>
+
+  <!-- Cinematic System Boot Screen -->
+  <div id="boot-screen">
+    <div class="boot-container">
+      <div class="boot-logo">LIFE OS SUPREME</div>
+      <div id="boot-terminal" class="boot-terminal"></div>
+      <div class="boot-progress-bar">
+        <div id="boot-progress" class="boot-progress-fill"></div>
+      </div>
+      <div class="boot-status-text">INITIALIZING QUANTUM SHELL...</div>
+      <button id="boot-btn" class="boot-btn">AUTHORIZE DECODE</button>
+    </div>
+  </div>
+
+  <!-- Authentication Biometric / Passcode Gate -->
+  <div id="auth-gate" class="hidden">
+    <div class="auth-card">
+      <div class="card-title" style="justify-content: center; margin-bottom: 25px; font-family: var(--font-hud)">
+        <i class="fas fa-shield-alt text-cyan"></i> SECURE DECRYPT GATE
+      </div>
+      
+      <div id="auth-scanner" class="auth-scanner">
+        <div class="auth-scanner-circle"></div>
+        <i class="fas fa-fingerprint auth-scanner-thumb"></i>
+      </div>
+      
+      <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 25px; text-transform: uppercase; letter-spacing: 0.1em;">
+        Simulating iris-scan / fingerprint check... <br>or enter passkey: <strong>0000</strong>
+      </p>
+      
+      <div class="auth-input-group">
+        <input type="password" id="auth-passcode" class="auth-input" placeholder="PASSKEY CODE" maxlength="8">
+        <button id="auth-submit-btn" class="auth-btn">UNLOCK SYSTEM</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Application Shell -->
+  <div id="app-shell">
+    
+    <!-- Top HUD Status Command Bar -->
+    <header id="top-bar">
+      <div class="app-title">
+        <i class="fas fa-project-diagram"></i> LIFE OS SUPREME
+      </div>
+      
+      <div class="status-widgets">
+        <div class="widget-item" id="top-date-widget">
+          <i class="far fa-calendar"></i>
+          <span class="widget-val" id="hud-date-val">--/--/--</span>
+        </div>
+        
+        <div class="widget-item" id="top-clock-widget">
+          <i class="far fa-clock"></i>
+          <span class="widget-val" id="hud-clock-val">00:00:00</span>
+        </div>
+
+        <div class="widget-item">
+          <i class="fas fa-fire"></i> STREAK
+          <span class="widget-val" id="hud-streak-val">0</span>
+        </div>
+
+        <div class="widget-item">
+          <i class="fas fa-shield-halved"></i> LVL
+          <span class="widget-val" id="hud-level-val">0</span>
+        </div>
+
+        <div class="widget-item">
+          <i class="fas fa-bolt"></i> XP
+          <span class="widget-val" id="hud-xp-val">0/0</span>
+        </div>
+
+        <div class="widget-item hud-life-score">
+          <i class="fas fa-heart text-purple"></i> LIFE SCORE
+          <span class="widget-val" id="hud-life-val">0</span>
+        </div>
+
+        <button id="sound-toggle-btn" class="hud-btn" style="padding: 4px 10px; font-size: 0.75rem; border-color: rgba(0, 243, 255, 0.3); background: transparent;">
+          <i class="fas fa-volume-up"></i>
+        </button>
+
+        <button id="coach-toggle-btn" class="hud-btn purple" style="padding: 4px 10px; font-size: 0.75rem;">
+          <i class="fas fa-robot"></i> AI COACH
+        </button>
+      </div>
+    </header>
+
+    <!-- Sidebar Navigation -->
+    <nav id="sidebar">
+      <div class="nav-item active" data-panel="dashboard" data-tooltip="COMMAND CENTER">
+        <i class="fas fa-th-large"></i>
+      </div>
+      <div class="nav-item" data-panel="planner" data-tooltip="PLANNER & ROUTINES">
+        <i class="fas fa-calendar-alt"></i>
+      </div>
+      <div class="nav-item" data-panel="health" data-tooltip="HEALTH & WORKOUTS">
+        <i class="fas fa-heartbeat"></i>
+      </div>
+      <div class="nav-item" data-panel="wealth" data-tooltip="WEALTH & IDEAS">
+        <i class="fas fa-wallet"></i>
+      </div>
+      <div class="nav-item" data-panel="focus" data-tooltip="FOCUS & DOPAMINE">
+        <i class="fas fa-brain"></i>
+      </div>
+      <div class="nav-item" data-panel="wisdom" data-tooltip="KNOWLEDGE & JOURNALS">
+        <i class="fas fa-book-open"></i>
+      </div>
+      <div class="nav-item" data-panel="goals" data-tooltip="GOALS & MILESTONES">
+        <i class="fas fa-bullseye"></i>
+      </div>
+      <div class="nav-item" data-panel="gamification" data-tooltip="XP & LIFE ANALYTICS">
+        <i class="fas fa-crown"></i>
+      </div>
+      <div class="nav-item" data-panel="system" data-tooltip="SYSTEM SYNC & CONFIG">
+        <i class="fas fa-cog"></i>
+      </div>
+    </nav>
+
+    <!-- Main Content Panels View -->
+    <main id="main-content">
+      
+      <!-- Panel 1: Dashboard (Overview Control Room) -->
+      <div id="panel-dashboard" class="app-panel active">
+        <!-- Rendered Dynamically by js/ui.js -->
+      </div>
+      
+      <!-- Panel 2: Planner (Schedule, routines, checklists) -->
+      <div id="panel-planner" class="app-panel">
+        <!-- Rendered Dynamically by js/ui.js -->
+      </div>
+
+      <!-- Panel 3: Health (Workout log, macros, supplements) -->
+      <div id="panel-health" class="app-panel">
+        <!-- Rendered Dynamically by js/ui.js -->
+      </div>
+
+      <!-- Panel 4: Wealth (Ledger, transactions, ratings) -->
+      <div id="panel-wealth" class="app-panel">
+        <!-- Rendered Dynamically by js/ui.js -->
+      </div>
+
+      <!-- Panel 5: Focus (Work sessions, Dopamine trackers) -->
+      <div id="panel-focus" class="app-panel">
+        <!-- Rendered Dynamically by js/ui.js -->
+      </div>
+
+      <!-- Panel 6: Wisdom (Notes, SOPs, Spiritual Reflection) -->
+      <div id="panel-wisdom" class="app-panel">
+        <!-- Rendered Dynamically by js/ui.js -->
+      </div>
+
+      <!-- Panel 7: Goals (Goal list progress) -->
+      <div id="panel-goals" class="app-panel">
+        <!-- Rendered Dynamically by js/ui.js -->
+      </div>
+
+      <!-- Panel 8: Gamification (Badges & analytical scoring charts) -->
+      <div id="panel-gamification" class="app-panel">
+        <!-- Rendered Dynamically by js/ui.js -->
+      </div>
+
+      <!-- Panel 9: System Settings (DB sync config, exports, imports) -->
+      <div id="panel-system" class="app-panel">
+        <!-- Rendered Dynamically by js/ui.js -->
+      </div>
+
+    </main>
+
+    <!-- AI Coach Drawer Panel -->
+    <aside id="ai-drawer">
+      <div class="ai-header">
+        <div class="ai-title">
+          <i class="fas fa-brain text-cyan"></i> AI COACH ADVISOR
+        </div>
+        <button id="ai-close-btn" class="hud-btn" style="padding: 2px 8px; border-color: rgba(255,0,0,0.3); color: var(--neon-red);"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="ai-chat-history" id="ai-chat-log">
+        <!-- AI Advice populated here -->
+      </div>
+      <div class="ai-input-area">
+        <input type="text" id="ai-user-query" class="hud-input" style="font-size: 0.95rem; text-align: left;" placeholder="Ask coach (e.g., 'weekly review')...">
+        <button id="ai-send-btn" class="hud-btn" style="padding: 10px;"><i class="fas fa-paper-plane"></i></button>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- Floating Quick Actions Button -->
+  <button id="fab-quick-action" data-tooltip="QUICK LOG">
+    <i class="fas fa-plus"></i>
+  </button>
+
+  <!-- Quick Log Action Modal -->
+  <div id="modal-quick-log" class="hud-modal-overlay">
+    <div class="hud-modal">
+      <div class="modal-header">
+        <div class="modal-title"><i class="fas fa-clipboard-list"></i> RAPID LOG ENTRY</div>
+        <i class="fas fa-times modal-close" id="quick-log-close"></i>
+      </div>
+      
+      <div class="hud-form-group">
+        <label for="quick-log-select">Metric Category</label>
+        <select id="quick-log-select" class="hud-select">
+          <option value="water">Log Water Intake (ml)</option>
+          <option value="steps">Log Steps Completed</option>
+          <option value="deepwork">Log Deep Work Hours</option>
+          <option value="expense">Log Personal Expense ($)</option>
+          <option value="income">Log Income Earned ($)</option>
+          <option value="dopamine">Log Distraction Usage (mins)</option>
+        </select>
+      </div>
+
+      <div class="hud-form-group" id="quick-log-dopamine-type-group" style="display: none;">
+        <label for="quick-log-dopamine-type">Distraction Media</label>
+        <select id="quick-log-dopamine-type" class="hud-select">
+          <option value="phone">Phone Screen Time</option>
+          <option value="social">Social Media apps</option>
+          <option value="youtube">YouTube media</option>
+          <option value="netflix">Netflix & Movies</option>
+        </select>
+      </div>
+
+      <div class="hud-form-group">
+        <label for="quick-log-desc" id="quick-log-desc-label">Entry Description / Context</label>
+        <input type="text" id="quick-log-desc" class="hud-input" placeholder="e.g. Mineral Water / Contractor payment / Phone scrolling" value="Quick Entry">
+      </div>
+
+      <div class="hud-form-group">
+        <label for="quick-log-val" id="quick-log-val-label">Value Amount</label>
+        <input type="number" id="quick-log-val" class="hud-input" placeholder="Enter amount..." min="0" value="250">
+      </div>
+
+      <button id="quick-log-submit" class="hud-btn full-width mt-10">COMMIT METRIC ENTRY</button>
+    </div>
+  </div>
+
+  <!-- Audio Context Activation indicator -->
+  <div id="sound-hud-indicator"></div>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Core Subsystems Scripts -->
+  <script src="js/sound.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
